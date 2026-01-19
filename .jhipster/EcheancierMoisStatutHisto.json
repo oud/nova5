@@ -1,0 +1,23 @@
+{
+  "annotations": {
+    "changelogDate": "20260119102006"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "cdStatut",
+      "fieldType": "StatutEcheancierMois",
+      "fieldValues": "ACTIF,SUSPENDU,PASSAGE_REC_FORCE"
+    },
+    {
+      "fieldName": "userCreation",
+      "fieldType": "String"
+    }
+  ],
+  "name": "EcheancierMoisStatutHisto",
+  "pagination": "pagination",
+  "relationships": [],
+  "service": "serviceImpl"
+}

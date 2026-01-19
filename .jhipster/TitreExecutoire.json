@@ -1,0 +1,26 @@
+{
+  "annotations": {
+    "changelogDate": "20260119102015"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "TitreExecutoire",
+  "pagination": "pagination",
+  "relationships": [],
+  "service": "serviceImpl"
+}
