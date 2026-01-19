@@ -1,0 +1,33 @@
+{
+  "annotations": {
+    "changelogDate": "20260119102005"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "montantAttendu",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "userCreation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeCreation",
+      "fieldType": "LocalTime"
+    }
+  ],
+  "name": "EcheancierMoisCreance",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "echeancierMois",
+      "relationshipName": "echeancierMois",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceImpl"
+}

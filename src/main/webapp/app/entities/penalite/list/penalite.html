@@ -1,0 +1,323 @@
+<div>
+  <h2 id="page-heading" data-cy="PenaliteHeading">
+    <span jhiTranslate="nova5App.penalite.home.title">Penalites</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="nova5App.penalite.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-penalite"
+        [routerLink]="['/penalite/new']"
+      >
+        <fa-icon icon="plus" />
+        <span class="hidden-sm-down" jhiTranslate="nova5App.penalite.home.createLabel">Create a new Penalite</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" jhiTranslate="nova5App.penalite.home.search">Search for Penalite</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'nova5App.penalite.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search" />
+        </button>
+
+        @if (currentSearch) {
+          <button class="btn btn-danger" (click)="search('')">
+            <fa-icon icon="trash-alt" />
+          </button>
+        }
+      </div>
+    </div>
+  </form>
+
+  @if (penalites().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="nova5App.penalite.home.notFound">No Penalites found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="mtImplante">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.mtImplante">Mt Implante</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="mtRemise">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.mtRemise">Mt Remise</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="solde">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.solde">Solde</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dtPenalite">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.dtPenalite">Dt Penalite</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dtLimite">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.dtLimite">Dt Limite</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dtRecours">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.dtRecours">Dt Recours</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="motifRemise">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.motifRemise">Motif Remise</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="commentaireRemise">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.commentaireRemise">Commentaire Remise</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dtDecisionRemise">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.dtDecisionRemise">Dt Decision Remise</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="accordRemise">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.accordRemise">Accord Remise</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dtAnnulation">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.dtAnnulation">Dt Annulation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="motifAnnulation">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.motifAnnulation">Motif Annulation</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="commentaireAnnulation">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.commentaireAnnulation">Commentaire Annulation</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dtAnnulationRemise">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.dtAnnulationRemise">Dt Annulation Remise</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cdAgent">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.cdAgent">Cd Agent</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userCreation">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.userCreation">User Creation</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeCreation">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.timeCreation">Time Creation</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userMaj">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.userMaj">User Maj</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeMaj">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.timeMaj">Time Maj</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numMaj">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.numMaj">Num Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dossier.id">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.penalite.dossier">Dossier</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (penalite of penalites(); track trackId(penalite)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/penalite', penalite.id, 'view']">{{ penalite.id }}</a>
+              </td>
+              <td>{{ penalite.mtImplante }}</td>
+              <td>{{ penalite.mtRemise }}</td>
+              <td>{{ penalite.solde }}</td>
+              <td>{{ penalite.dtPenalite | formatMediumDate }}</td>
+              <td>{{ penalite.dtLimite | formatMediumDate }}</td>
+              <td>{{ penalite.dtRecours | formatMediumDate }}</td>
+              <td [jhiTranslate]="'nova5App.CodeMotifRemisePenalite.' + (penalite.motifRemise ?? 'null')">
+                {{
+                  { null: '', BONNE_FOI_DEB: 'BONNE_FOI_DEB', RESS_INSUFF: 'RESS_INSUFF', ABS_ELE_REELS: 'ABS_ELE_REELS' }[
+                    penalite.motifRemise ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ penalite.commentaireRemise }}</td>
+              <td>{{ penalite.dtDecisionRemise | formatMediumDate }}</td>
+              <td>{{ penalite.accordRemise }}</td>
+              <td>{{ penalite.dtAnnulation | formatMediumDate }}</td>
+              <td [jhiTranslate]="'nova5App.CodeMotifAnnulationPenalite.' + (penalite.motifAnnulation ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    ABDN_CREANCE: 'ABDN_CREANCE',
+                    ERREUR_CAF: 'ERREUR_CAF',
+                    COURRIER_PND: 'COURRIER_PND',
+                    PAIEMENT_IF8J: 'PAIEMENT_IF8J',
+                    DECES_DEBITEUR: 'DECES_DEBITEUR',
+                    DECES_ENFANT: 'DECES_ENFANT',
+                    DISPARITION: 'DISPARITION',
+                    BASCULE_NSF: 'BASCULE_NSF',
+                  }[penalite.motifAnnulation ?? 'null']
+                }}
+              </td>
+              <td>{{ penalite.commentaireAnnulation }}</td>
+              <td>{{ penalite.dtAnnulationRemise | formatMediumDate }}</td>
+              <td>{{ penalite.cdAgent }}</td>
+              <td>{{ penalite.userCreation }}</td>
+              <td>{{ penalite.timeCreation }}</td>
+              <td>{{ penalite.userMaj }}</td>
+              <td>{{ penalite.timeMaj }}</td>
+              <td>{{ penalite.numMaj }}</td>
+              <td>
+                @if (penalite.dossier) {
+                  <div>
+                    <a [routerLink]="['/dossier', penalite.dossier.id, 'view']">{{ penalite.dossier.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/penalite', penalite.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/penalite', penalite.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(penalite)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (penalites().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>
