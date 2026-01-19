@@ -1,0 +1,11 @@
+{
+  "nova5App": {
+    "ModalitePaiement": {
+      "null": "",
+      "PRELEVEMENT": "PRELEVEMENT",
+      "VIREMENT": "VIREMENT",
+      "CHEQUE": "CHEQUE",
+      "INCONNU": "INCONNU"
+    }
+  }
+}
