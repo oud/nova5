@@ -1,0 +1,3 @@
+org.springframework.test.context.ContextCustomizerFactory = \
+    com.mycompany.nova5.config.SqlTestContainersSpringContextCustomizerFactory,com.mycompany.nova5.config.\
+    TestContainersSpringContextCustomizerFactory
