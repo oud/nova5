@@ -1,0 +1,11 @@
+id;date_debut;date_fin;code_statut;motif;cd_agent;user_creation;time_creation;user_maj;time_maj;num_maj
+1;08:02:00;20:47:00;ATT;ENF_FIN_CHARGE;surprisingly ack;yet joyously;22:28:00;an;13:07:00;17398
+2;22:15:00;01:54:00;SUS;REOUVERTURE;inure enraged by;pretend phooey;22:47:00;behind battle;01:31:00;21634
+3;22:06:00;17:04:00;ENC;PALIER_PA;boohoo awkwardly uh-huh;frightfully;19:50:00;boo however wherever;09:51:00;12482
+4;02:44:00;15:31:00;CLO;DECES_DEBITEUR;magnificent;plastic;09:01:00;within astride casement;20:18:00;24629
+5;22:09:00;10:58:00;CLO;DETTE_PRESCRITE;information under;than cop-out;04:11:00;mysteriously;08:29:00;26568
+6;12:21:00;12:21:00;SUS;IF_ACTIVE;underneath digitize;geez;21:42:00;unto;04:54:00;6666
+7;16:58:00;23:46:00;SOMMEIL;VERS_SUP_DUES;gah hopelessly amongst;beneath instead;15:47:00;sneak;04:57:00;5440
+8;07:17:00;01:47:00;ENC;ENF_FIN_CHARGE;provided;oddly;17:14:00;potable bah;09:50:00;19692
+9;21:40:00;00:49:00;SOMMEIL;ECHEANCIER;aha;dash;17:31:00;hmph;06:23:00;3551
+10;10:48:00;00:37:00;TRT;PALIER_PA;downright miskey;realistic despite;20:18:00;apropos;04:49:00;2080

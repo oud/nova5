@@ -1,0 +1,229 @@
+<div>
+  <h2 id="page-heading" data-cy="SituationProHeading">
+    <span jhiTranslate="nova5App.situationPro.home.title">Situation Pros</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="nova5App.situationPro.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-situation-pro"
+        [routerLink]="['/situation-pro/new']"
+      >
+        <fa-icon icon="plus" />
+        <span class="hidden-sm-down" jhiTranslate="nova5App.situationPro.home.createLabel">Create a new Situation Pro</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" jhiTranslate="nova5App.situationPro.home.search">Search for Situation Pro</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'nova5App.situationPro.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search" />
+        </button>
+
+        @if (currentSearch) {
+          <button class="btn btn-danger" (click)="search('')">
+            <fa-icon icon="trash-alt" />
+          </button>
+        }
+      </div>
+    </div>
+  </form>
+
+  @if (situationPros().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="nova5App.situationPro.home.notFound">No Situation Pros found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateDebut">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.situationPro.dateDebut">Date Debut</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateFin">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.situationPro.dateFin">Date Fin</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="code">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.situationPro.code">Code</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="commentaire">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.situationPro.commentaire">Commentaire</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="idDebiteur">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.situationPro.idDebiteur">Id Debiteur</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cdAgent">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.situationPro.cdAgent">Cd Agent</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userCreation">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.situationPro.userCreation">User Creation</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeCreation">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.situationPro.timeCreation">Time Creation</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userMaj">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.situationPro.userMaj">User Maj</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeMaj">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.situationPro.timeMaj">Time Maj</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numMaj">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.situationPro.numMaj">Num Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="debiteur.id">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.situationPro.debiteur">Debiteur</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (situationPro of situationPros(); track trackId(situationPro)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/situation-pro', situationPro.id, 'view']">{{ situationPro.id }}</a>
+              </td>
+              <td>{{ situationPro.dateDebut | formatMediumDate }}</td>
+              <td>{{ situationPro.dateFin | formatMediumDate }}</td>
+              <td>{{ situationPro.code }}</td>
+              <td>{{ situationPro.commentaire }}</td>
+              <td>{{ situationPro.idDebiteur }}</td>
+              <td>{{ situationPro.cdAgent }}</td>
+              <td>{{ situationPro.userCreation }}</td>
+              <td>{{ situationPro.timeCreation }}</td>
+              <td>{{ situationPro.userMaj }}</td>
+              <td>{{ situationPro.timeMaj }}</td>
+              <td>{{ situationPro.numMaj }}</td>
+              <td>
+                @if (situationPro.debiteur) {
+                  <div>
+                    <a [routerLink]="['/personne', situationPro.debiteur.id, 'view']">{{ situationPro.debiteur.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/situation-pro', situationPro.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/situation-pro', situationPro.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(situationPro)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (situationPros().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

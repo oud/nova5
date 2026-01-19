@@ -1,0 +1,323 @@
+<div>
+  <h2 id="page-heading" data-cy="DossierHeading">
+    <span jhiTranslate="nova5App.dossier.home.title">Dossiers</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="nova5App.dossier.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-dossier"
+        [routerLink]="['/dossier/new']"
+      >
+        <fa-icon icon="plus" />
+        <span class="hidden-sm-down" jhiTranslate="nova5App.dossier.home.createLabel">Create a new Dossier</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" jhiTranslate="nova5App.dossier.home.search">Search for Dossier</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'nova5App.dossier.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search" />
+        </button>
+
+        @if (currentSearch) {
+          <button class="btn btn-danger" (click)="search('')">
+            <fa-icon icon="trash-alt" />
+          </button>
+        }
+      </div>
+    </div>
+  </form>
+
+  @if (dossiers().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="nova5App.dossier.home.notFound">No Dossiers found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numDossierNor">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.numDossierNor">Num Dossier Nor</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numeroDossierGAIA">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.numeroDossierGAIA">Numero Dossier GAIA</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="identifiantGAIA">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.identifiantGAIA">Identifiant GAIA</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateReceptionNor">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.dateReceptionNor">Date Reception Nor</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateCreation">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.dateCreation">Date Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateTraitement">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.dateTraitement">Date Traitement</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="validationDateNor">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.validationDateNor">Validation Date Nor</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codeOrga">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.codeOrga">Code Orga</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dosVerrou">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.dosVerrou">Dos Verrou</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateVerrou">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.dateVerrou">Date Verrou</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dosEnAttente">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.dosEnAttente">Dos En Attente</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="attentePA">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.attentePA">Attente PA</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="teRetroactif">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.teRetroactif">Te Retroactif</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cdAgent">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.cdAgent">Cd Agent</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userCreation">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.userCreation">User Creation</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeCreation">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.timeCreation">Time Creation</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userMaj">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.userMaj">User Maj</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeMaj">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.timeMaj">Time Maj</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort" />
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numMaj">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.numMaj">Num Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="verification.id">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.verification">Verification</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="debiteur.id">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.debiteur">Debiteur</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="creancier.id">
+              <div class="d-flex">
+                <span jhiTranslate="nova5App.dossier.creancier">Creancier</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (dossier of dossiers(); track trackId(dossier)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/dossier', dossier.id, 'view']">{{ dossier.id }}</a>
+              </td>
+              <td>{{ dossier.numDossierNor }}</td>
+              <td>{{ dossier.numeroDossierGAIA }}</td>
+              <td>{{ dossier.identifiantGAIA }}</td>
+              <td>{{ dossier.dateReceptionNor | formatMediumDate }}</td>
+              <td>{{ dossier.dateCreation | formatMediumDate }}</td>
+              <td>{{ dossier.dateTraitement | formatMediumDate }}</td>
+              <td>{{ dossier.validationDateNor }}</td>
+              <td>{{ dossier.codeOrga }}</td>
+              <td>{{ dossier.dosVerrou }}</td>
+              <td>{{ dossier.dateVerrou | formatMediumDate }}</td>
+              <td>{{ dossier.dosEnAttente }}</td>
+              <td>{{ dossier.attentePA }}</td>
+              <td>{{ dossier.teRetroactif }}</td>
+              <td>{{ dossier.cdAgent }}</td>
+              <td>{{ dossier.userCreation }}</td>
+              <td>{{ dossier.timeCreation }}</td>
+              <td>{{ dossier.userMaj }}</td>
+              <td>{{ dossier.timeMaj }}</td>
+              <td>{{ dossier.numMaj }}</td>
+              <td>
+                @if (dossier.verification) {
+                  <div>
+                    <a [routerLink]="['/verification', dossier.verification.id, 'view']">{{ dossier.verification.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (dossier.debiteur) {
+                  <div>
+                    <a [routerLink]="['/personne', dossier.debiteur.id, 'view']">{{ dossier.debiteur.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (dossier.creancier) {
+                  <div>
+                    <a [routerLink]="['/personne', dossier.creancier.id, 'view']">{{ dossier.creancier.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/dossier', dossier.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/dossier', dossier.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(dossier)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (dossiers().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

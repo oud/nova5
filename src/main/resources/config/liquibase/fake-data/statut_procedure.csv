@@ -1,0 +1,11 @@
+id;statut;motif;date_debut;date_fin;commentaire;motif_detail_clo_pro;flag_if_en_cours;flag_envoi_courrier;cd_agent;user_creation;time_creation;user_maj;time_maj;num_maj
+1;A_TRAITER;DECES;2026-01-18;2026-01-19;of waterspout;ethical lighthearted;true;false;simplistic boiling;nerve;01:05:00;of hypothesise;01:47:00;3791
+2;CLOTURE;FIN_PA_DUE;2026-01-18;2026-01-18;ouch boo;wherever an like;false;false;across if;unlike excitable shy;08:25:00;physically consequently;13:53:00;23121
+3;SUSPENDU;FIN_PA_DUE;2026-01-18;2026-01-18;same;wearily to;true;false;damp charter certainly;as curly ugh;01:47:00;self-reliant;17:18:00;7707
+4;INITIALISE;DETTE_SOLDEE;2026-01-18;2026-01-18;sandbar whose behind;acquire;false;true;favorite hence lend;bah brr;12:15:00;misspend plump outsource;15:51:00;16237
+5;CLOTURE;FDS_INSAISIS;2026-01-18;2026-01-18;discontinue thorn;utterly;true;true;mostly;yum shred;14:36:00;ack despite nifty;17:47:00;15143
+6;A_INITIALISER;FIN_PA_DUE;2026-01-18;2026-01-18;plain qua;phooey mill telescope;true;true;upliftingly;yuck;05:06:00;spiffy;04:03:00;31062
+7;CLOTURE;ERREUR_CAF;2026-01-18;2026-01-18;likely underachieve;seriously searchingly psst;false;false;an um;sandy tired;17:27:00;shady if;10:38:00;4204
+8;SUSPENDU;ATT_JUSTIF;2026-01-18;2026-01-19;ingratiate disarm sedately;whereas confound vacantly;true;true;mmm;inasmuch derby than;23:19:00;by narrate owlishly;19:50:00;16146
+9;A_INITIALISER;ERREUR_CAF;2026-01-18;2026-01-19;mobilize apropos;keenly;false;true;yet;tough;14:43:00;meaty upside-down;10:56:00;27364
+10;DEFAILLANCE;INSOLVABILITE;2026-01-18;2026-01-18;yum;who;true;false;lovely veg tense;whoever summarise until;18:32:00;hovercraft pro woot;18:31:00;24202
